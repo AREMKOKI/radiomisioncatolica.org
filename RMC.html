@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Radiomisioncatolica</title>
+  <style>
+    body {
+      background-color: #fff700;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      padding-top: 60px;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    img.logo {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #333;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    input[type=range] {
+      margin-top: 20px;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 🔶 Optional Logo -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Radio.svg/1024px-Radio.svg.png" alt="Radio Logo" class="logo">
+
+    <h1>Radiomisioncatolica</h1>
+
+    <div class="controls">
+      <button onclick="playAudio()">▶ Play</button>
+      <button onclick="pauseAudio()">⏸ Pause</button>
+      <br />
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" onchange="setVolume(this.value)">
+    </div>
+
+    <audio id="radioPlayer" src="https://s2.radio.co/sf4b4983d4/low"></audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById('radioPlayer');
+
+    function playAudio() {
+      audio.play();
+    }
+
+    function pauseAudio() {
+      audio.pause();
+    }
+
+    function setVolume(value) {
+      audio.volume = value;
+    }
+  </script>
+
+</body>
+</html>
